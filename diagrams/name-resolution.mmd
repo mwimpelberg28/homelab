@@ -11,4 +11,5 @@ sequenceDiagram
   R-->>B: 10.4.20.146
   B->>NPM: HTTPS, SNI grafana.rp.mwimpelberg.com
   NPM->>S: HTTP to 10.4.20.147:3000
-  S-->>B: response, via the proxy
+  S-->>NPM: response
+  NPM-->>B: response over HTTPS

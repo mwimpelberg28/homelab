@@ -39,8 +39,8 @@ flowchart LR
   p3 --- pve1["pve1 · 10.4.20.217<br/>VMs: k8s-c01-n01, n02, n03"]
   p5 --- pve0["pve0 · 10.4.20.157<br/>VMs: grafana, nexus"]
   p6 --- nas[("Synology DS220j<br/>10.4.20.42")]
-  p8 --- ap["U6 LR access point<br/>10.4.20.243"]
   p7 --- sw["USW Flex Mini<br/>10.4.20.52"]
+  p8 --- ap["U6 LR access point<br/>10.4.20.243"]
   sw -- "port 2" --- pve2["pve2 · 10.4.20.25"]
 ```
 
@@ -110,7 +110,8 @@ sequenceDiagram
   R-->>B: 10.4.20.146
   B->>NPM: HTTPS, SNI grafana.rp.mwimpelberg.com
   NPM->>S: HTTP to 10.4.20.147:3000
-  S-->>B: response, via the proxy
+  S-->>NPM: response
+  NPM-->>B: response over HTTPS
 ```
 
 Source: [diagrams/name-resolution.mmd](../diagrams/name-resolution.mmd)
