@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant B as Browser (lab network)
+  participant R as Any DNS resolver
+  participant CF as Cloudflare DNS
+  participant NPM as Nginx Proxy Manager<br/>10.4.20.146:443
+  participant S as Service
+
+  B->>R: grafana.rp.mwimpelberg.com?
+  R->>CF: grafana.rp.mwimpelberg.com?
+  CF-->>R: CNAME rp.mwimpelberg.com → A 10.4.20.146
+  R-->>B: 10.4.20.146
+  B->>NPM: HTTPS, SNI grafana.rp.mwimpelberg.com
+  NPM->>S: HTTP to 10.4.20.147:3000
+  S-->>B: response, via the proxy

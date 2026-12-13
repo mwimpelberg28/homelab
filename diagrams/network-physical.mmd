@@ -1,0 +1,20 @@
+flowchart LR
+  wan(("Internet")) -- "port 9 · WAN" --- udm
+
+  subgraph udm["UniFi Dream Machine Pro · 10.4.20.1"]
+    direction TB
+    p1["port 1"]
+    p3["port 3"]
+    p5["port 5"]
+    p6["port 6"]
+    p7["port 7"]
+    p8["port 8"]
+  end
+
+  p1 --- pi["Raspberry Pi 4<br/>10.4.20.146"]
+  p3 --- pve1["pve1 · 10.4.20.217<br/>VMs: k8s-c01-n01, n02, n03"]
+  p5 --- pve0["pve0 · 10.4.20.157<br/>VMs: grafana, nexus"]
+  p6 --- nas[("Synology DS220j<br/>10.4.20.42")]
+  p8 --- ap["U6 LR access point<br/>10.4.20.243"]
+  p7 --- sw["USW Flex Mini<br/>10.4.20.52"]
+  sw -- "port 2" --- pve2["pve2 · 10.4.20.25"]
