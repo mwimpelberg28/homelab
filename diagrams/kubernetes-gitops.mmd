@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph git["GitHub · mwimpelberg28/homelab · main"]
+    apps["kubernetes/argocd/apps/<br/>Application definitions"]
+    cfg["kubernetes/argocd/configs/<br/>values, Services, MetalLB pool, StorageClass"]
+  end
+
+  subgraph charts["Upstream Helm charts"]
+    h1["metallb 0.16.1"]
+    h2["csi-driver-nfs 4.13.4"]
+    h3["opentelemetry-collector 0.159.1"]
+    h4["opentelemetry-demo 0.41.0"]
+  end
+
+  subgraph cluster["Talos cluster"]
+    argo["Argo CD v3.6.6"]
+    subgraph ns["Synced namespaces"]
+      ns1["metallb-system"]
+      ns2["csi-driver-nfs"]
+      ns3["otelcol"]
+      ns4["otel-demo"]
+      ns5["argocd<br/>argocd-server-lb"]
+    end
+  end
+
+  apps --> argo
+  cfg --> argo
+  charts --> argo
+  argo -- "automated sync" --> ns
