@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph nas["Synology DS220j · 10.4.20.42"]
+    k8sshare[("kubernetes")]
+    disk[("proxmox_disk")]
+    bkp[("vm_backup")]
+    iso[("isos")]
+  end
+
+  subgraph pve["Proxmox cluster · pve0 · pve1 · pve2"]
+    s1["storage proxmox_vms"]
+    s2["storage vm_backup"]
+    s3["storage isos"]
+  end
+
+  subgraph k8s["Talos Kubernetes"]
+    sc["StorageClass nfs<br/>csi-driver-nfs"]
+  end
+
+  s1 -- NFS --> disk
+  s2 -- NFS --> bkp
+  s3 -- NFS --> iso
+  sc -- NFS --> k8sshare

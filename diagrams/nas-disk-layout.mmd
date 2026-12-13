@@ -1,0 +1,17 @@
+flowchart LR
+  sda["sda · 16 TB<br/>IronWolf Pro"]
+  sdb["sdb · 16 TB<br/>IronWolf Pro"]
+
+  subgraph raid["RAID 1 mirrors, one partition from each disk"]
+    md0["md0 · 2.4 GB · DSM system<br/>sda1 + sdb1"]
+    md1["md1 · 2 GB · swap<br/>sda2 + sdb2"]
+    md2["md2 · 5.5 TiB · data<br/>sda5 + sdb5"]
+    md3["md3 · 9.1 TiB · data<br/>sda6 + sdb6"]
+  end
+
+  sda --> raid
+  sdb --> raid
+
+  md2 --> vg["LVM vg1000"]
+  md3 --> vg
+  vg --> vol[("/volume1 · ext4 · 15 TB")]
