@@ -1,0 +1,47 @@
+flowchart LR
+  subgraph k8s["Talos Kubernetes"]
+    demo["OpenTelemetry Demo<br/>services"]
+    agent["otelcol-agent<br/>DaemonSet"]
+    cluster["otelcol-cluster<br/>Deployment"]
+  end
+
+  subgraph pi["Raspberry Pi"]
+    alloy["Grafana Alloy"]
+    pico["OpenTelemetry Collector"]
+  end
+
+  subgraph nexus["nexus VM"]
+    nco["OpenTelemetry Collector hub"]
+    speed["speedtest exporter"]
+  end
+
+  nas["Synology NAS<br/>SNMP"]
+  smart["SMART exporters<br/>pve0 · pve1 :9633"]
+
+  subgraph grafana["grafana VM · 10.4.20.147"]
+    mimir["Mimir<br/>metrics :9009"]
+    loki["Loki<br/>logs :3100"]
+    tempo["Tempo<br/>traces :4317"]
+    graf["Grafana :3000"]
+  end
+
+  demo -- "OTLP" --> agent
+  agent -- "remote write" --> mimir
+  agent -- "OTLP logs" --> loki
+  agent -- "OTLP traces" --> tempo
+  cluster -- "remote write" --> mimir
+  cluster -- "OTLP logs" --> loki
+
+  alloy -- "remote write" --> mimir
+  alloy -- "logs" --> loki
+  nas -. "SNMP poll" .- pico
+  pico -- "remote write" --> mimir
+
+  speed -. "scrape" .- nco
+  smart -. "scrape" .- nco
+  nco -- "remote write" --> mimir
+  nco -- "OTLP logs" --> loki
+
+  mimir --> graf
+  loki --> graf
+  tempo --> graf
