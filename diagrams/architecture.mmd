@@ -1,0 +1,52 @@
+flowchart TB
+  user(["Browser on the lab network"])
+  cf["Cloudflare DNS<br/>*.rp.mwimpelberg.com → 10.4.20.146"]
+
+  subgraph lan["Lab network 10.4.20.0/24"]
+    udm["UniFi Dream Machine Pro<br/>10.4.20.1 · gateway, DHCP"]
+
+    subgraph pi["Raspberry Pi 4 · 10.4.20.146 · Docker"]
+      npm["Nginx Proxy Manager<br/>:443 · wildcard TLS"]
+      vw["Vaultwarden"]
+      bind["BIND 9 · :53"]
+      portainer["Portainer"]
+    end
+
+    subgraph pve["Proxmox VE cluster 'mattcluster'"]
+      subgraph pve0["pve0 · 10.4.20.157"]
+        grafana["grafana VM · 10.4.20.147<br/>Grafana · Loki · Mimir · Tempo"]
+        nexus["nexus VM · 10.4.20.138<br/>OpenTelemetry Collector hub"]
+      end
+      subgraph pve1["pve1 · 10.4.20.217"]
+        subgraph k8s["Talos Kubernetes cluster"]
+          cp["k8s-c01-n01 · control plane<br/>10.4.20.241"]
+          w1["k8s-c01-n02 · worker<br/>10.4.20.82"]
+          w2["k8s-c01-n03 · worker<br/>10.4.20.211"]
+          lb["MetalLB VIPs<br/>argocd 10.4.20.2 · otel-demo 10.4.20.3"]
+        end
+      end
+      pve2["pve2 · 10.4.20.25"]
+    end
+
+    nas[("Synology DS220j · 10.4.20.42<br/>2 × 16 TB RAID 1 · NFS")]
+  end
+
+  github["GitHub<br/>mwimpelberg28/homelab"]
+
+  user -- "1 · DNS lookup" --> cf
+  user -- "2 · HTTPS" --> npm
+  npm --> vw
+  npm --> portainer
+  npm --> grafana
+  npm --> lb
+  npm --> pve0
+  npm --> nas
+  npm --> udm
+
+  k8s -- "Argo CD pulls manifests" --> github
+  pve -. "NFS: VM disks, ISOs" .-> nas
+  k8s -. "NFS: persistent volumes" .-> nas
+
+  k8s -. "OTLP metrics, logs, traces" .-> grafana
+  nexus -. "metrics, logs" .-> grafana
+  pi -. "metrics, logs" .-> grafana
