@@ -128,7 +128,7 @@ Source: [diagrams/architecture.mmd](diagrams/architecture.mmd)
 | Portainer | Pi | Docker | `portainer.rp.mwimpelberg.com` |
 | Nginx Proxy Manager | Pi | Docker Compose | admin UI on port 81 |
 | BIND 9 | Pi | Docker Compose | `home.mwimpelberg.com` zone, port 53 |
-| OpenTelemetry Demo | Kubernetes | Argo CD, Helm chart 0.41.0 | MetalLB VIP 10.4.20.3 |
+| OpenTelemetry Demo | Kubernetes | Argo CD, Helm chart 0.41.0, MetalLB VIP 10.4.20.3 | `otel-demo-app.rp.mwimpelberg.com` |
 
 ## Documentation
 
