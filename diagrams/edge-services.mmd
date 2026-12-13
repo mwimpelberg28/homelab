@@ -1,0 +1,26 @@
+flowchart LR
+  browser(["Browser"])
+
+  subgraph pi["Raspberry Pi 4 · 10.4.20.146"]
+    npm["Nginx Proxy Manager<br/>:443 HTTPS · :81 admin"]
+    vw["Vaultwarden<br/>:80"]
+    portainer["Portainer<br/>:9000"]
+    bind["BIND 9<br/>:53 TCP/UDP"]
+    sock[["/var/run/docker.sock"]]
+    vwdata[("/vw-data")]
+    npmdata[("~/docker/nginxrp/nginx<br/>data · letsencrypt")]
+  end
+
+  lan["Other lab services<br/>Proxmox · DSM · UniFi · Grafana · Argo CD · OTel Demo"]
+  cf["Cloudflare API<br/>DNS-01 challenge"]
+  le["Let's Encrypt"]
+
+  browser -- "HTTPS *.rp.mwimpelberg.com" --> npm
+  npm --> vw
+  npm --> portainer
+  npm --> lan
+  npm -. "renewal" .-> le
+  npm -. "TXT record" .-> cf
+  vw --- vwdata
+  npm --- npmdata
+  portainer --- sock
