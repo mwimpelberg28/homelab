@@ -125,6 +125,8 @@ Source: [diagrams/architecture.mmd](diagrams/architecture.mmd)
 | [Kubernetes](docs/kubernetes.md) | Talos, Argo CD, MetalLB, NFS CSI, workloads |
 | [Edge services](docs/edge-services.md) | The Pi: Nginx Proxy Manager, TLS, BIND 9, Vaultwarden, Portainer |
 | [Observability](docs/observability.md) | The LGTM stack and every collector that feeds it |
+| [Design decisions](docs/design-decisions.md) | Why the lab is built this way, and what each choice costs |
+| [Evolution](docs/evolution.md) | How the lab got here, from kubeadm to Talos |
 
 ### Runbooks
 
@@ -133,6 +135,12 @@ Source: [diagrams/architecture.mmd](diagrams/architecture.mmd)
 | [Rebuild the Pi](runbooks/rebuild-pi.md) | The Pi or its SD card has failed |
 | [Renew the TLS certificate](runbooks/renew-tls-certificate.md) | The wildcard certificate is close to expiry or failed to renew |
 | [Restore Vaultwarden](runbooks/restore-vaultwarden.md) | The vault data is lost or damaged |
+
+### Code
+
+| Directory | What it does |
+|---|---|
+| [kubernetes/](kubernetes/) | Argo CD Applications, their configuration, and the cluster bootstrap |
 
 ## Conventions
 

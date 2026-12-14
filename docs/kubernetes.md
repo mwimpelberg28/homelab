@@ -82,7 +82,7 @@ flowchart LR
     end
   end
 
-  root --> argo
+  root -. "syncs" .-> apps
   apps --> argo
   cfg --> argo
   charts --> argo
