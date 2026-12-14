@@ -14,7 +14,7 @@ December 2026, not written from memory.
 |---|---|
 | Virtualization | Proxmox VE 9, 3-node cluster `mattcluster` |
 | Kubernetes | Talos Linux v1.14.6, Kubernetes v1.37.1, 1 control plane + 2 workers, Flannel CNI |
-| GitOps | Argo CD v3.6.6, syncing from [mwimpelberg28/homelab](https://github.com/mwimpelberg28/homelab) |
+| GitOps | Argo CD v3.6.6, syncing [`kubernetes/`](kubernetes/) in this repository (app of apps) |
 | Load balancing | MetalLB v0.16.1 in L2 mode, pool 10.4.20.2–10.4.20.6 |
 | Storage | Synology DS220j, 2 × 16 TB RAID 1, NFS for Proxmox and Kubernetes (csi-driver-nfs v4.13.4) |
 | Observability | Grafana 13, Loki 3.7, Mimir, Tempo 3.1, fed by OpenTelemetry Collector and Grafana Alloy |
@@ -28,7 +28,7 @@ December 2026, not written from memory.
 flowchart LR
   user(["Browser"])
   cf["Cloudflare DNS<br/>*.rp.mwimpelberg.com → 10.4.20.146"]
-  github["GitHub<br/>mwimpelberg28/homelab"]
+  github["GitHub<br/>this repository"]
 
   subgraph lan["Lab network 10.4.20.0/24 · gateway UniFi Dream Machine Pro 10.4.20.1"]
     subgraph pi["Raspberry Pi 4 · 10.4.20.146 · Docker"]
