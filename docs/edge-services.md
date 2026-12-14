@@ -90,7 +90,7 @@ config under `~/docker/nginxrp/nginx/data/nginx/`. The admin UI is on port 81.
 | Cloudflare API token | `/etc/letsencrypt/credentials/credentials-1` in the container, which is `~/docker/nginxrp/nginx/letsencrypt/credentials/credentials-1` on the Pi |
 | Certificate files | `/etc/letsencrypt/live/npm-1/` in the container |
 | Renewal config | `/etc/letsencrypt/renewal/npm-1.conf` |
-| Current certificate | issued 2026-10-31, expires 2027-01-29 |
+| Certificate in use in December 2026 | issued 2026-10-31, expires 2027-01-29 (renewed automatically; see the runbook to check the current one) |
 
 NPM renews the certificate on its own with certbot, before it expires. A
 DNS-01 challenge proves control of the domain by publishing a TXT record
