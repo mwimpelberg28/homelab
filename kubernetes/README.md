@@ -9,7 +9,7 @@ kubernetes/
 ├── bootstrap/
 │   ├── bootstrap.sh             a fresh cluster to all apps running, in phases
 │   ├── install-argocd.sh        Argo CD at a pinned version (v3.6.6)
-│   ├── add-repo-credential.sh   read-only access to this repo while it is private
+│   ├── add-repo-credential.sh   read-only deploy key for this repo, from Vaultwarden
 │   └── root.yaml                the app of apps
 ├── apps/                        one Argo CD Application per file, synced by root
 │   ├── argocd-ingress.yaml
@@ -80,10 +80,19 @@ applies `root.yaml`, which adopts the Applications from then on.
 
 ## Repository credential
 
-While this repository is private, Argo CD reads it over HTTPS with a GitHub
-fine-grained personal access token: one repository, read-only `Contents`,
-with an expiry date. The token lives in Vaultwarden and reaches the cluster
-only as the Secret `repo-homelab-architecture` in the `argocd` namespace.
-HTTPS rather than a deploy key, because GitHub always needs a key for SSH,
-while a public repository over HTTPS needs nothing: when this repository
-goes public, the Secret is deleted and nothing else changes.
+Argo CD reads this repository over SSH with a read-only GitHub deploy key.
+The private key lives in Vaultwarden, as a secure note, and reaches the
+cluster only as the Secret `repo-homelab-architecture` in the `argocd`
+namespace. Argo CD ships with GitHub's host keys, so nothing else is needed.
+
+To create or rotate the key:
+
+```bash
+d="$(mktemp -d)"
+ssh-keygen -t ed25519 -N '' -C argocd-homelab-architecture -f "$d/key"
+cat "$d/key.pub"   # add as a deploy key in the repository settings, read-only
+# save the contents of "$d/key" in Vaultwarden as the secure note
+# "argocd homelab-architecture deploy key", then:
+shred -u "$d/key" && rm -r "$d"
+bash kubernetes/bootstrap/add-repo-credential.sh
+```

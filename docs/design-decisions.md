@@ -155,7 +155,7 @@ other backend.
 **Decision.** No secret is committed to this repository, not even in
 encrypted form. Code refers to secrets by name, and the values come from
 Vaultwarden through the Bitwarden CLI when a script runs. For example,
-Argo CD's read-only repository token is read from Vaultwarden by
+Argo CD's read-only deploy key is read from Vaultwarden by
 [`add-repo-credential.sh`](../kubernetes/bootstrap/add-repo-credential.sh)
 and piped straight into the cluster.
 

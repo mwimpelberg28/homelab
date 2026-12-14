@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Bootstrap GitOps on a fresh cluster, end to end:
 #   1. Install Argo CD at a pinned version (install-argocd.sh)
-#   2. Add the read-only repository credential (add-repo-credential.sh),
-#      unless SKIP_REPO_CREDENTIAL=1 (not needed once the repo is public)
+#   2. Add the read-only deploy key (add-repo-credential.sh), unless
+#      SKIP_REPO_CREDENTIAL=1 (the Secret is already in place)
 #   3. Apply the Applications in phases, waiting for each phase to be
 #      Synced and Healthy: infrastructure, then collectors, then the demo
 #   4. Apply root.yaml, which adopts the Applications from then on
