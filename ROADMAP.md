@@ -80,7 +80,10 @@ repository will be archived once everything has moved here.
 ### 7. Retire the old repository
 
 - [ ] Nothing in the lab reads from mwimpelberg28/homelab
-- [ ] Its README points here, and it is archived
+- [ ] Its README points here; it is renamed `homelab-legacy` and archived,
+      keeping its history (the [Evolution](docs/evolution.md) page links to it)
+- [ ] This repository takes the name `homelab`; Argo CD's repository URLs
+      and the links to the old repository follow
 
 ## Out of scope
 
