@@ -13,7 +13,7 @@ spec:
       releaseName: otelcol-agent
       valueFiles:
       - $values/kubernetes/configs/otelcol/agent-values.yaml
-  - repoURL: https://github.com/mwimpelberg28/homelab-architecture.git
+  - repoURL: https://github.com/mwimpelberg28/homelab.git
     targetRevision: main
     ref: values
   destination:

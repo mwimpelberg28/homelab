@@ -13,10 +13,10 @@ spec:
       releaseName: otel-demo
       valueFiles:
       - $values/kubernetes/configs/otel-demo/values.yaml
-  - repoURL: https://github.com/mwimpelberg28/homelab-architecture.git
+  - repoURL: https://github.com/mwimpelberg28/homelab.git
     targetRevision: main
     ref: values
-  - repoURL: https://github.com/mwimpelberg28/homelab-architecture.git
+  - repoURL: https://github.com/mwimpelberg28/homelab.git
     targetRevision: main
     path: kubernetes/configs/otel-demo-lb
   destination:
