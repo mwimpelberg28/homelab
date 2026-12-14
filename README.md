@@ -134,6 +134,13 @@ Source: [diagrams/architecture.mmd](diagrams/architecture.mmd)
 | [Renew the TLS certificate](runbooks/renew-tls-certificate.md) | The wildcard certificate is close to expiry or failed to renew |
 | [Restore Vaultwarden](runbooks/restore-vaultwarden.md) | The vault data is lost or damaged |
 
+## Roadmap
+
+The next step is to make this repository build the lab, not just describe
+it: OpenTofu for the Proxmox VMs, Talos configs, Argo CD for Kubernetes,
+Ansible for the other hosts, and Traefik as a reverse proxy configured from
+files. See [ROADMAP.md](ROADMAP.md).
+
 ## Conventions
 
 - IP addresses are the real private addresses on the lab network.
