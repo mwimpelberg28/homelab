@@ -40,7 +40,7 @@ repository will be archived once everything has moved here.
 - [x] Argo CD Applications and their configuration under `kubernetes/`
 - [x] A root "app of apps", so the Applications themselves are synced from Git
 - [x] Argo CD installed at a pinned version from `kubernetes/bootstrap/`
-- [ ] Argo CD reads this repository with a read-only deploy key
+- [x] This repository is public, so Argo CD reads it with no credential
 - [ ] Cutover: every Application points here; the [Kubernetes](docs/kubernetes.md) page is updated
 
 ### 2. Talos as code
