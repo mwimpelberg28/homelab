@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 # Bootstrap GitOps on a fresh cluster, end to end:
 #   1. Install Argo CD at a pinned version (install-argocd.sh)
-#   2. Add the read-only deploy key (add-repo-credential.sh), unless
-#      SKIP_REPO_CREDENTIAL=1 (the Secret is already in place)
-#   3. Apply the Applications in phases, waiting for each phase to be
+#   2. Apply the Applications in phases, waiting for each phase to be
 #      Synced and Healthy: infrastructure, then collectors, then the demo
-#   4. Apply root.yaml, which adopts the Applications from then on
+#   3. Apply root.yaml, which adopts the Applications from then on
 #
 # Why phases: with a single etcd member on the control plane node, etcd falls
 # behind if every chart syncs at once, and the later apps need MetalLB and
@@ -23,7 +21,6 @@ set -euo pipefail
 NAMESPACE=argocd
 APP_TIMEOUT="${APP_TIMEOUT:-900}"
 SKIP_ARGOCD_INSTALL="${SKIP_ARGOCD_INSTALL:-0}"
-SKIP_REPO_CREDENTIAL="${SKIP_REPO_CREDENTIAL:-0}"
 BOOTSTRAP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APPS_DIR="$(cd "${BOOTSTRAP_DIR}/../apps" && pwd)"
 
@@ -92,12 +89,6 @@ else
   bash "${BOOTSTRAP_DIR}/install-argocd.sh"
 fi
 kubectl wait --for=condition=Established crd/applications.argoproj.io --timeout=120s >/dev/null
-
-if [[ "${SKIP_REPO_CREDENTIAL}" == "1" ]]; then
-  log "Skipping the repository credential (SKIP_REPO_CREDENTIAL=1)"
-else
-  bash "${BOOTSTRAP_DIR}/add-repo-credential.sh"
-fi
 
 # --- Apps --------------------------------------------------------------------
 apply_phase infrastructure "${INFRA_APPS[@]}"

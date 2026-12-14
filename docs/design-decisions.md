@@ -153,13 +153,10 @@ other backend.
 ## 8. No secrets in Git
 
 **Decision.** No secret is committed to this repository, not even in
-encrypted form. Code refers to secrets by name, and the values come from
-Vaultwarden through the Bitwarden CLI when a script runs. For example,
-Argo CD's read-only deploy key is read from Vaultwarden by
-[`add-repo-credential.sh`](../kubernetes/bootstrap/add-repo-credential.sh)
-and piped straight into the cluster.
+encrypted form. Code that needs a secret refers to it by name, and the
+value comes from Vaultwarden through the Bitwarden CLI when the code runs.
 
-**Why.** The repository is meant to be public. Encrypted secrets in a public
+**Why.** The repository is public. Encrypted secrets in a public
 repository stay safe only as long as the encryption key does, and they can't
 be removed from Git history later.
 

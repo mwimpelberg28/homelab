@@ -9,7 +9,6 @@ kubernetes/
 ├── bootstrap/
 │   ├── bootstrap.sh             a fresh cluster to all apps running, in phases
 │   ├── install-argocd.sh        Argo CD at a pinned version (v3.6.6)
-│   ├── add-repo-credential.sh   read-only deploy key for this repo, from Vaultwarden
 │   └── root.yaml                the app of apps
 ├── apps/                        one Argo CD Application per file, synced by root
 │   ├── argocd-ingress.yaml
@@ -66,33 +65,16 @@ Remove one by deleting its file **and** running `argocd app delete <name>`:
 On a fresh Talos cluster, with `kubectl` pointed at it:
 
 ```bash
-export BW_SESSION="$(bw unlock --raw)"   # for the repository credential
 bash kubernetes/bootstrap/bootstrap.sh
 ```
 
-[`bootstrap.sh`](bootstrap/bootstrap.sh) installs Argo CD, adds the
-repository credential, then applies the Applications in three phases and
-waits for each to be Synced and Healthy: infrastructure (MetalLB, the NFS
-driver, the Argo CD Service), the collectors, then the demo. The cluster has
+[`bootstrap.sh`](bootstrap/bootstrap.sh) installs Argo CD, then applies the
+Applications in three phases and waits for each to be Synced and Healthy:
+infrastructure (MetalLB, the NFS driver, the Argo CD Service), the
+collectors, then the demo. The cluster has
 a single etcd member, which falls behind when every chart syncs at once, and
 the later phases need MetalLB and the `nfs` StorageClass anyway. Last, it
 applies `root.yaml`, which adopts the Applications from then on.
 
-## Repository credential
-
-Argo CD reads this repository over SSH with a read-only GitHub deploy key.
-The private key lives in Vaultwarden, as a secure note, and reaches the
-cluster only as the Secret `repo-homelab-architecture` in the `argocd`
-namespace. Argo CD ships with GitHub's host keys, so nothing else is needed.
-
-To create or rotate the key:
-
-```bash
-d="$(mktemp -d)"
-ssh-keygen -t ed25519 -N '' -C argocd-homelab-architecture -f "$d/key"
-cat "$d/key.pub"   # add as a deploy key in the repository settings, read-only
-# save the contents of "$d/key" in Vaultwarden as the secure note
-# "argocd homelab-architecture deploy key", then:
-shred -u "$d/key" && rm -r "$d"
-bash kubernetes/bootstrap/add-repo-credential.sh
-```
+This repository is public, so Argo CD reads it over HTTPS with no
+credential.

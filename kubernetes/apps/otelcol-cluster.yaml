@@ -13,7 +13,7 @@ spec:
       releaseName: otelcol-cluster
       valueFiles:
       - $values/kubernetes/configs/otelcol/cluster-values.yaml
-  - repoURL: git@github.com:mwimpelberg28/homelab-architecture.git
+  - repoURL: https://github.com/mwimpelberg28/homelab-architecture.git
     targetRevision: main
     ref: values
   destination:

@@ -40,7 +40,7 @@ repository will be archived once everything has moved here.
 - [x] Argo CD Applications and their configuration under `kubernetes/`
 - [x] A root "app of apps", so the Applications themselves are synced from Git
 - [x] Argo CD installed at a pinned version from `kubernetes/bootstrap/`
-- [ ] Argo CD reads this repository with a read-only deploy key
+- [x] This repository is public, so Argo CD reads it with no credential
 - [ ] Cutover: every Application points here; the [Kubernetes](docs/kubernetes.md) page is updated
 
 ### 2. Talos as code
@@ -80,7 +80,10 @@ repository will be archived once everything has moved here.
 ### 7. Retire the old repository
 
 - [ ] Nothing in the lab reads from mwimpelberg28/homelab
-- [ ] Its README points here, and it is archived
+- [ ] Its README points here; it is renamed `homelab-legacy` and archived,
+      keeping its history (the [Evolution](docs/evolution.md) page links to it)
+- [ ] This repository takes the name `homelab`; Argo CD's repository URLs
+      and the links to the old repository follow
 
 ## Out of scope
 

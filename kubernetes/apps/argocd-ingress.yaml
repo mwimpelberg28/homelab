@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:mwimpelberg28/homelab-architecture.git
+    repoURL: https://github.com/mwimpelberg28/homelab-architecture.git
     targetRevision: main
     path: kubernetes/configs/argocd-ingress
   destination:
