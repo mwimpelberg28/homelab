@@ -37,9 +37,9 @@ repository will be archived once everything has moved here.
 
 ### 1. GitOps moves here
 
-- [ ] Argo CD Applications and their configuration under `kubernetes/`
-- [ ] A root "app of apps", so the Applications themselves are synced from Git
-- [ ] Argo CD installed at a pinned version from `kubernetes/bootstrap/`
+- [x] Argo CD Applications and their configuration under `kubernetes/`
+- [x] A root "app of apps", so the Applications themselves are synced from Git
+- [x] Argo CD installed at a pinned version from `kubernetes/bootstrap/`
 - [ ] Argo CD reads this repository with a read-only deploy key
 - [ ] Cutover: every Application points here; the [Kubernetes](docs/kubernetes.md) page is updated
 

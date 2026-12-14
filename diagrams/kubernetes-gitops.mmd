@@ -1,7 +1,8 @@
 flowchart LR
-  subgraph git["GitHub · mwimpelberg28/homelab · main"]
-    apps["kubernetes/argocd/apps/<br/>Application definitions"]
-    cfg["kubernetes/argocd/configs/<br/>values, Services, MetalLB pool, StorageClass"]
+  subgraph git["GitHub · this repository · main"]
+    root["kubernetes/bootstrap/root.yaml<br/>app of apps"]
+    apps["kubernetes/apps/<br/>Application definitions"]
+    cfg["kubernetes/configs/<br/>values, Services, MetalLB pool, StorageClass"]
   end
 
   subgraph charts["Upstream Helm charts"]
@@ -22,6 +23,7 @@ flowchart LR
     end
   end
 
+  root -. "syncs" .-> apps
   apps --> argo
   cfg --> argo
   charts --> argo

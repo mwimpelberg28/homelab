@@ -1,0 +1,25 @@
+# The "app of apps": syncs every Application in kubernetes/apps/, so the
+# Application definitions themselves come from Git. bootstrap.sh applies it
+# once, after the first sync of every app.
+#
+# Prune is off on purpose: removing a file from kubernetes/apps/ does not
+# delete the Application. Retiring an app is a deliberate step
+# (argocd app delete <name>) taken in the same pull request.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:mwimpelberg28/homelab-architecture.git
+    targetRevision: main
+    path: kubernetes/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

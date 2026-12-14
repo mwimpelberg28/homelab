@@ -1,10 +1,9 @@
 # Kubernetes
 
 A three-node Talos Linux cluster runs on Proxmox VMs on pve1. Argo CD keeps
-the cluster in step with the
-[mwimpelberg28/homelab](https://github.com/mwimpelberg28/homelab) repository,
-MetalLB gives Services addresses on the lab network, and csi-driver-nfs
-provides persistent volumes on the Synology NAS.
+the cluster in step with the [`kubernetes/`](../kubernetes/) directory of
+this repository, MetalLB gives Services addresses on the lab network, and
+csi-driver-nfs provides persistent volumes on the Synology NAS.
 
 ## Cluster
 
@@ -32,17 +31,21 @@ DHCP on the lab network.
 
 ## GitOps with Argo CD
 
-Argo CD v3.6.6 runs in the `argocd` namespace, installed with the upstream
-install manifest. Everything else beyond the Talos system components is an
-Argo CD Application with automated sync. The Application definitions live in
-[`kubernetes/argocd/apps/`](https://github.com/mwimpelberg28/homelab/tree/main/kubernetes/argocd/apps)
-and the lab-specific configuration in
-[`kubernetes/argocd/configs/`](https://github.com/mwimpelberg28/homelab/tree/main/kubernetes/argocd/configs).
+Argo CD v3.6.6 runs in the `argocd` namespace, installed from the upstream
+manifest pinned to that version by
+[`kubernetes/bootstrap/install-argocd.sh`](../kubernetes/bootstrap/install-argocd.sh).
+Everything beyond the Talos system components is an Argo CD Application with
+automated sync and self-heal.
 
-Most Applications use two sources: an upstream Helm chart, pinned to a
-version, plus a path or values file from the homelab repo on `main`.
+[`root.yaml`](../kubernetes/bootstrap/root.yaml) is an "app of apps": it syncs
+the Application definitions in [`kubernetes/apps/`](../kubernetes/apps/), so
+those come from Git too.
+Most of those use two sources: an upstream Helm chart, pinned to a version,
+plus a path or values file from [`kubernetes/configs/`](../kubernetes/configs/)
+on `main`. The [`kubernetes/` README](../kubernetes/README.md) covers changing,
+adding and bootstrapping apps.
 
-| Application | Namespace | Upstream chart | From the homelab repo |
+| Application | Namespace | Upstream chart | From `kubernetes/configs/` |
 |---|---|---|---|
 | `metallb` | metallb-system | `metallb` 0.16.1 | `configs/metallb/`: address pool and L2 advertisement |
 | `csi-driver-nfs` | csi-driver-nfs | `csi-driver-nfs` 4.13.4 | `configs/csi-driver-nfs/`: StorageClass `nfs` |
@@ -55,9 +58,10 @@ All six were Synced and Healthy when this page was written.
 
 ```mermaid
 flowchart LR
-  subgraph git["GitHub · mwimpelberg28/homelab · main"]
-    apps["kubernetes/argocd/apps/<br/>Application definitions"]
-    cfg["kubernetes/argocd/configs/<br/>values, Services, MetalLB pool, StorageClass"]
+  subgraph git["GitHub · this repository · main"]
+    root["kubernetes/bootstrap/root.yaml<br/>app of apps"]
+    apps["kubernetes/apps/<br/>Application definitions"]
+    cfg["kubernetes/configs/<br/>values, Services, MetalLB pool, StorageClass"]
   end
 
   subgraph charts["Upstream Helm charts"]
@@ -78,6 +82,7 @@ flowchart LR
     end
   end
 
+  root -. "syncs" .-> apps
   apps --> argo
   cfg --> argo
   charts --> argo
