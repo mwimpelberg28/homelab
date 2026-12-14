@@ -142,6 +142,13 @@ Source: [diagrams/architecture.mmd](diagrams/architecture.mmd)
 |---|---|
 | [kubernetes/](kubernetes/) | Argo CD Applications, their configuration, and the cluster bootstrap |
 
+## Roadmap
+
+The next step is to make this repository build the lab, not just describe
+it: OpenTofu for the Proxmox VMs, Talos configs, Argo CD for Kubernetes,
+Ansible for the other hosts, and Traefik as a reverse proxy configured from
+files. See [ROADMAP.md](ROADMAP.md).
+
 ## Conventions
 
 - IP addresses are the real private addresses on the lab network.
