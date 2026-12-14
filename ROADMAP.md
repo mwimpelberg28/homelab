@@ -5,9 +5,9 @@ the lab: every piece that can be expressed as code lives here, is changed
 through pull requests, and can be rebuilt from this repository plus a small
 set of secrets kept outside Git.
 
-It also replaces [mwimpelberg28/homelab](https://github.com/mwimpelberg28/homelab),
-which today holds the Argo CD Applications for the Kubernetes cluster. That
-repository will be archived once everything has moved here.
+It also replaced the lab's first repository, now archived as
+[mwimpelberg28/homelab-legacy](https://github.com/mwimpelberg28/homelab-legacy),
+which held the Argo CD Applications until December 2026.
 
 ## Tools
 
@@ -41,7 +41,7 @@ repository will be archived once everything has moved here.
 - [x] A root "app of apps", so the Applications themselves are synced from Git
 - [x] Argo CD installed at a pinned version from `kubernetes/bootstrap/`
 - [x] This repository is public, so Argo CD reads it with no credential
-- [ ] Cutover: every Application points here; the [Kubernetes](docs/kubernetes.md) page is updated
+- [x] Cutover: every Application points here; the [Kubernetes](docs/kubernetes.md) page is updated
 
 ### 2. Talos as code
 
@@ -79,10 +79,10 @@ repository will be archived once everything has moved here.
 
 ### 7. Retire the old repository
 
-- [ ] Nothing in the lab reads from mwimpelberg28/homelab
-- [ ] Its README points here; it is renamed `homelab-legacy` and archived,
+- [x] Nothing in the lab reads from the old repository
+- [x] Its README points here; it is renamed `homelab-legacy` and archived,
       keeping its history (the [Evolution](docs/evolution.md) page links to it)
-- [ ] This repository takes the name `homelab`; Argo CD's repository URLs
+- [x] This repository takes the name `homelab`; Argo CD's repository URLs
       and the links to the old repository follow
 
 ## Out of scope

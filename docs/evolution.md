@@ -2,7 +2,7 @@
 
 How the lab got to where it is, reconstructed from the history of the
 previous repository,
-[mwimpelberg28/homelab](https://github.com/mwimpelberg28/homelab), and from
+[mwimpelberg28/homelab-legacy](https://github.com/mwimpelberg28/homelab-legacy), and from
 the systems themselves. The reasons for each decision are on the
 [Design decisions](design-decisions.md) page.
 
