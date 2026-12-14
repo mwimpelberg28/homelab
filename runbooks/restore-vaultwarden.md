@@ -139,7 +139,7 @@ When everything checks out, remove the old directory:
 sudo rm -rf /vw-data.broken-*
 ```
 
-## Practise a restore without touching the live vault
+## Practice a restore without touching the live vault
 
 Restoring into a throwaway container proves a backup works:
 

@@ -42,7 +42,7 @@ There are two paths:
    `portainer`, all `Up`.
 5. Run the checks in [Verify](#verify).
 6. Restore the daily clone: put a new card (128 GB or larger) in the USB
-   reader. The next 08:50 run initialises it (`rpi-clone -U` is allowed to
+   reader. The next 08:50 run initializes it (`rpi-clone -U` is allowed to
    partition a blank card). To run it now: `sudo /root/clonepi.sh`.
 
 ## Path B: rebuild from scratch

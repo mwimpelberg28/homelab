@@ -92,7 +92,7 @@ defined in a file rather than clicked together in the UI.
 | loki | Loki | `http://localhost:3100` | |
 | tempo | Tempo | `http://localhost:3200` | traces link to logs in `loki`; service map from `prometheus` |
 
-SMTP is configured, so Grafana can send e-mail.
+SMTP is configured, so Grafana can send email.
 
 ### Agents on the VM itself
 
